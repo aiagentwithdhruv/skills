@@ -1,171 +1,69 @@
 ---
 name: ghost-browser
-description: AI-powered browser automation with human-like behavior — LinkedIn auto-posting with images, feed scraping, job applications, web scraping any website, visual demos (MonkeyType 412 WPM), and anti-detection evasion. Use when user asks to automate browser tasks, scrape websites, post to LinkedIn, or build human-like automation.
+description: Manus-level AI browser agent that drives Dhruv's REAL logged-in Chrome (any profile — AIV, Onsite, etc.) via natural-language commands. Persistent, human-paced, un-blockable (real session), LLM-driven so it survives obfuscated selectors. Use when Dhruv says "control my AIV / control my <profile>", or asks to browse, search, apply, engage, or automate anything in his real browser.
 ---
 
-# Ghost Browser — AI-Powered Browser Automation
+# Ghost Browser — Agentic control of Dhruv's real Chrome
 
-> The browser moves on its own. No human needed.
+> You give it a goal in plain English. It drives his actual logged-in Chrome like a human —
+> scrolling, clicking, typing, reading — and stops before any irreversible public action.
 
-**GitHub:** https://github.com/aiagentwithdhruv/ghost-browser
-**Path:** `Social-Media-Agent-1.0/browser-automation/`
-**Stack:** Python 3, Playwright, OpenAI API
-
----
-
-## What It Does
-
-Automates any browser action with human-like behavior — LinkedIn posting, engagement, job applications, web scraping, stats tracking, and visual demos.
+**Runtime lives at:** `Social-Media-Agent-1.0/browser-automation/`
+**Engine:** `browser-use` (0.13.x) + Playwright CDP attach + real Google Chrome
+**Brain:** OpenAI `gpt-5.4-mini` (actions) + `gpt-5.4` (accurate page reading), keys in that folder's `.env`
 
 ---
 
-## Schema
+## Why this beats normal automation
+- **Un-blockable:** drives your REAL Chrome with your REAL logged-in sessions + residential IP — same trick Manus uses. Not a headless bot, so bot-detection has nothing to catch.
+- **Persistent:** Chrome opens ONCE and stays open. No reopening tabs per action.
+- **Human-paced:** small scrolls, brief pauses, deliberate steps — fast where safe, slow where blocking is a risk.
+- **LLM-driven:** you state the goal; it decides the clicks. Survives LinkedIn/any site renaming its buttons (no brittle selectors).
+- **Safe on the brand account:** never clicks a final Submit / Post / Send / Apply-confirm, or reacts to >3 posts per run. It fills everything and STOPS for Dhruv's click. Override with `--allow-submit`.
 
-### Inputs
+## How to run it (two steps)
 
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `LINKEDIN_LI_AT` | string | For LinkedIn | LinkedIn `li_at` cookie from DevTools |
-| `TWITTER_AUTH_TOKEN` | string | For Twitter | Twitter auth_token cookie |
-| `TWITTER_CT0` | string | For Twitter | Twitter ct0 cookie |
-| `YOUTUBE_API_KEY` | string | For YouTube | Google Cloud API key (free) |
-| `OPENAI_API_KEY` | string | For AI comments | GPT-4o-mini for comment/cover letter generation |
-
-### Outputs
-
-| Name | Type | Description |
-|------|------|-------------|
-| LinkedIn post | Action | Published post with optional image |
-| Feed data | JSON | Posts from LinkedIn feed with author, content, URN |
-| Job listings | JSON | Jobs from LinkedIn/Indeed with title, company, description |
-| Scraped data | JSON/CSV | Data from any website (smart/full/selector modes) |
-| Stats | JSON + MD | Followers, views, connections across all platforms |
-| Screenshots | PNG | Any URL, full page or element |
-
-### Credentials
-
-| Service | How to Get |
-|---------|-----------|
-| LinkedIn li_at | DevTools → Application → Cookies → linkedin.com |
-| Twitter auth_token + ct0 | DevTools → Application → Cookies → x.com |
-| YouTube API | Google Cloud Console → YouTube Data API v3 (FREE) |
-| OpenAI | platform.openai.com → API Keys |
-
-### Cost
-
-| Component | Cost |
-|-----------|------|
-| Playwright/Chromium | Free |
-| YouTube API | Free (10K units/day) |
-| OpenAI (comments) | ~$0.01 per comment |
-| LinkedIn/Twitter | Free (cookie auth) |
-
----
-
-## Scripts Reference
-
-| Script | What It Does | Example Command |
-|--------|-------------|----------------|
-| `linkedin_engage.py` | LinkedIn CLI — post, feed, engage, apply, connect | `python3 linkedin_engage.py post --text "Hello" --image photo.jpg --visible` |
-| `universal_scraper.py` | Scrape any website with 6 presets | `python3 universal_scraper.py indeed --query "AI engineer" --output jobs.json` |
-| `stats_tracker.py` | Pull stats from all platforms | `python3 stats_tracker.py --notify` |
-| `demo_wow.py` | 6-stage visual demo (viral) | `python3 demo_wow.py` |
-| `monkeytype_flex.py` | Speed typing demo (412 WPM) | `python3 monkeytype_flex.py` |
-| `job_research.py` | Browse AI jobs on LinkedIn + Indeed | `python3 job_research.py` |
-| `screenshot_tool.py` | Screenshot any URL | `python3 screenshot_tool.py --url "https://example.com"` |
-
----
-
-## Architecture
-
-```
-human_behavior.py          ← Anti-detection layer
-    ↓
-base_browser.py            ← Playwright wrapper (cookie auth, context manager)
-    ↓
-├── linkedin_browser.py    ← LinkedIn: post, like, comment, apply, connect
-├── linkedin_scraper.py    ← LinkedIn: followers, connections, analytics
-├── twitter_scraper.py     ← Twitter: followers, impressions
-├── youtube_stats.py       ← YouTube API (no browser)
-├── universal_scraper.py   ← Any website (6 presets)
-└── screenshot_tool.py     ← Screenshots
-    ↓
-├── linkedin_engage.py     ← CLI for LinkedIn
-├── stats_tracker.py       ← Master orchestrator
-├── demo_wow.py            ← Viral demo
-└── job_research.py        ← Job market research
-```
-
----
-
-## Human-Like Behavior Rules
-
-| Behavior | Implementation |
-|----------|---------------|
-| Typing | 40-55 WPM, char-by-char, 3-5% typo rate with backspace correction |
-| Delays | Gaussian distribution (not uniform) — clusters around midpoint |
-| Scrolling | Sinusoidal speed curve — slow start, fast middle, slow end |
-| Clicking | Random offset from center (not dead-center like bots) |
-| Reading | Wait time proportional to word count |
-| Breaks | 30-120 sec pause every 15-25 actions |
-| Viewport | Random from pool: 1440x900, 1920x1080, 1536x864, etc. |
-
----
-
-## LinkedIn Post Flow
-
-```
-1. Navigate to feed
-2. Click "Start a post"
-3. Find Quill editor (contenteditable div)
-4. Short posts (<200 chars) → human_type with typos
-   Long posts (>200 chars) → insert_text (paste)
-5. Attach image → file input upload
-6. Click "Next" (LinkedIn image editor step)
-7. Click "Post" → confirmed
-```
-
----
-
-## Composable With
-
-| Skill | How |
-|-------|-----|
-| `scrape-leads` | Scrape → enrich with ghost-browser LinkedIn data |
-| `instantly-campaigns` | Scrape leads → cold email |
-| `gmaps-leads` | Google Maps preset in universal_scraper |
-| `cross-niche-outliers` | Research content → auto-post to LinkedIn |
-| `upwork-apply` | Job research data feeds Upwork proposals |
-| `send-telegram` | Stats tracker sends notifications |
-
----
-
-## Revenue Use Cases
-
-| Use Case | Revenue |
-|----------|---------|
-| LinkedIn automation service | $500-2000/mo per client |
-| Web scraping gigs (Fiverr/Upwork) | $200-1000 per project |
-| LinkedIn ghostwriting + auto-post | $500-1500/mo per client |
-| AI job application bot | $50-200 per person |
-| Lead generation (scrape → email) | $500-2000/mo per client |
-
----
-
-## Quick Start
-
+**Step 1 — attach to a profile** (once per session). Quits Chrome, clean-copies the login, relaunches on the debug port. His everyday Chrome is untouched (works on a copy).
 ```bash
-cd Social-Media-Agent-1.0/browser-automation
-pip install -r requirements.txt
-playwright install chromium
-cp .env.example .env  # Add your cookies
-
-# Run the viral demo
-python3 demo_wow.py
-
-# Post to LinkedIn
-python3 linkedin_engage.py post --text "Hello world" --visible
-
-# Scrape Indeed jobs
-python3 universal_scraper.py indeed --query "AI engineer" --output jobs.json
+cd "Social-Media-Agent-1.0/browser-automation"
+./.venv/bin/python ghost_launch.py aiv     # or: onsite | msbc | dhruv | agi | default
+# waits for "✅ READY"
 ```
+
+**Step 2 — command it in plain English** (repeat as many times as you want; Chrome stays open).
+```bash
+./.venv/bin/python ghost_agent.py "open Jobs, search Solution Consultant remote India, list the top 5 with company + location"
+./.venv/bin/python ghost_agent.py "scroll my feed and draft a thoughtful comment on the top AI post — do NOT post it"
+./.venv/bin/python ghost_agent.py "open this job <url>, fill the application with my details, stop before Submit"
+```
+
+## Profile map (name → Chrome profile)
+| say | profile | account |
+|---|---|---|
+| `aiv` | Profile 6 | Ai with Dhruv (aiwithdhruv@gmail.com) — **default** |
+| `dhruv` | Profile 2 | Dhruv Tomar |
+| `onsite` | Profile 4 | dhruv.tomar@onsiteteams.com |
+| `msbc` | Profile 12 | MSBC |
+| `agi` | Profile 8 | agiwithdhruv@gmail.com |
+
+## Safety model (do not weaken without Dhruv's explicit OK)
+- Reading, scrolling, navigating, searching, opening posts, and **typing** into comment/message/application fields = automated.
+- Final public/irreversible actions (Post, Send, Submit, Publish, Connect, >3 reactions/run) = **Dhruv clicks**, unless the command includes `--allow-submit`.
+- This protects the brand account from a ToS flag mid-job-hunt.
+
+## Files
+| file | role |
+|---|---|
+| `ghost_launch.py` | quit + clean-copy profile + relaunch Chrome on CDP port 9222 |
+| `ghost_agent.py` | the LLM-driven agent (natural-language task → human-paced actions) |
+| `ghost_chrome.py` | low-level Playwright CDP driver (for scripted, non-LLM control) |
+| `.env` | OpenAI + Euri keys (gitignored) |
+
+## Notes / gotchas
+- Chrome 136+ blocks the debug port on the *normal* profile dir — that's why `ghost_launch.py` uses a clean copy under `.chrome-cdp-<name>/` (gitignored).
+- Set a different brain with `GHOST_MODEL` / `GHOST_READ_MODEL` env vars. Euri keys are present for cost-sensitive product runs.
+- The engine has a built-in LLM-judge that grades each run — watch for its verdict to catch misreads.
+- Requires the runtime built: `python3 -m venv .venv && .venv/bin/pip install browser-use playwright && .venv/bin/playwright install chromium`.
+
+## Alternative: Claude for Chrome (official, complementary)
+For interactive "Claude, do this in my browser" moments, the official Anthropic **Claude for Chrome** extension (Max plan) is the safest zero-code option — records/repeats workflows, schedules tasks, uses live sessions. Ghost Browser is the *scriptable, ownable* version for automation Dhruv controls.
