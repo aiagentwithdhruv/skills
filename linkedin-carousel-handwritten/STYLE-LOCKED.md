@@ -75,6 +75,32 @@ Small head-and-shoulders ink-sketch portrait bubble, top-right (or top-left if c
 - Slight messiness = authenticity. Clean enough to read on a phone screen.
 ```
 
+## HOOK FORMULAS (locked 2026-07-04 — every post headline AND every image title must use one)
+The first line of a post and the hand-lettered TITLE on the image are the same job: stop the scroll. Run every one through this check — pick ONE of three shapes:
+1. **Contradiction** — "Everyone believes X. Here's what's wrong." (ours: "The model isn't the product. The harness is.")
+2. **Stat shock** — a number that breaks expectations. (ours: "Same AI workload. 3 prices: $699K / $106K / $1K")
+3. **Time constraint** — a concrete time window. (ours: "30 Days With Opus 4.7 in Production")
+If a draft headline fits none of the three, rewrite it before generating anything. Never fabricate the stat to force shape 2 — real numbers only (no-fake-stats rule).
+
+## CLARITY RULE (locked — order by USAGE, never by build-order)
+When a topic has layers/tools that build on each other (LangChain stack, etc.), do NOT number them by technical build-order then tell the viewer to "start at the top" — that contradicts itself and confuses everyone (burned 2026-06-21).
+Instead: **order rows by how much they do FOR the user** — most automatic/done-for-you at TOP, most manual/control at BOTTOM. Add a side arrow "MORE DONE FOR YOU ↑ / MORE CONTROL ↓". Then "start at top, go lower only when you need control" reads as obvious.
+Each row = NAME (big) + one plain-English line + a "use when" line. No animal/robot doodles — they add noise. Clean > clever. The slide must narrate itself top-to-bottom with nothing to memorize.
+
+## YOUTUBE / SHORT VIDEO DELIVERABLE (locked — always BOTH together)
+Whenever Dhruv asks for a YouTube/Short/Reel version, produce TWO things together:
+1. The **3:4 handwritten slide prompt** (video-optimized: big text, few words, no portrait — his real face-cam goes on top in his editor)
+2. A **read-aloud narration script** that maps line-for-line to the slide, top to bottom — hook (title) → each row (read it + one "why" line) → callout → "save this, follow for more". Nothing off the slide; nothing to memorize.
+
+## VIDEO COMPANION (standing rule — produce EVERY time alongside the LinkedIn image)
+Dhruv records a YouTube Short / IG Reel by reading the slide aloud. His editor adds a top brand bar + his REAL face-cam on top. So the video slide variant must be:
+- **3:4 ratio** (his confirmed format)
+- **BIG handwriting, fewer words per line** — readable on a phone in <5s per zone while he talks over it
+- **NO sketch portrait / NO person on the page** — his real face-cam is already on top; a drawn portrait would double up
+- **Smaller brand badge top-right** so it doesn't clash with the editor's top brand bar
+- Same everything else: #18D1E0, gun-metal etched pen, sparse, callout = quote only, SAVE THIS tab, coffee + desk realism
+Default deliverable for any handwritten request = (1) the 1:1 LinkedIn image WITH portrait, AND (2) this 3:4 video slide WITHOUT portrait. Plus a 30-45s read-aloud script mapped to the slide zones if asked.
+
 ## RATIOS (per platform — Dhruv's confirmed preferences)
 - LinkedIn + Instagram feed → **1:1** (1080×1080)
 - YouTube Short slide → **3:4** (1080×1440), portrait looks at camera, bottom strip kept clear for face overlay
