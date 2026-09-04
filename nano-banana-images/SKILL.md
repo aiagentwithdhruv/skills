@@ -173,6 +173,21 @@ python Social-Media-Agent-1.0/Videos/scripts/generate_fal.py "<dense_prompt>" ou
 python scripts/generate_kie.py prompts/your_prompt.json images/output_image.jpg "4:5"
 ```
 
+## Execution via Atlas Cloud (Optional)
+
+Keep fal.ai as the primary provider. Select Atlas Cloud explicitly when a unified asynchronous image API is preferred:
+
+```bash
+export ATLASCLOUD_API_KEY="<your-key>"
+python scripts/generate_atlas.py prompts/your_prompt.json images/output_image.jpg "4:5"
+```
+
+The bundled script uses `google/nano-banana-2-lite/text-to-image` at `1k`. It preserves the Dense Narrative prompt as JSON text, accepts the existing `api_parameters.aspect_ratio`, and allows `api_parameters.thinking_level` (`default`, `high`, or `minimal`). Do not pass `image_input` to this text-to-image route; use a compatible Atlas edit model for reference-image work.
+
+Submit the generation POST exactly once. An ambiguous POST failure may still represent a billable task, so do not retry it automatically. Poll `GET /api/v1/model/prediction/{id}` with the bounded retry behavior in the script, then download the first HTTPS URL in `data.outputs`.
+
+Read the API key only from `ATLASCLOUD_API_KEY`. Do not place it in prompt JSON, `.env` files committed to the repository, command arguments, or logs. Query the live Atlas model catalog/schema before changing the default model or adding parameters; use the authoritative model calculation endpoint instead of hard-coding price text.
+
 ## Execution via Euri API (Alternative — Free for Students)
 
 Use Euri's Gemini 3 Pro Image Preview model.
